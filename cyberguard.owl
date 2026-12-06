@@ -1,0 +1,1667 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://cyberguard.example.org/ontology#"
+     xml:base="http://cyberguard.example.org/ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://cyberguard.example.org/ontology">
+        <rdfs:comment>CyberGuard AI - Explainable Cybersecurity Incident Analysis &amp; Response. Academic ontology (CF321) with fictional data. OWL 2 DL, no SWRL.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#affectedByIncident -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#affectedByIncident">
+        <owl:inverseOf rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#affectsAsset -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#affectsAsset">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#handledBy -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#handledBy">
+        <owl:inverseOf rdf:resource="http://cyberguard.example.org/ontology#handles"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#affectsAsset"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#supportedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#handles -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#handles">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#hasAttackType -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#hasAttackType">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#hasEvidence -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#hasEvidence">
+        <owl:inverseOf rdf:resource="http://cyberguard.example.org/ontology#isEvidenceFor"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#hasSensitivity -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#hasSensitivity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#AssetSensitivity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#hasSeverity -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#hasSeverity">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SeverityLevel"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#involvesAccount -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#involvesAccount">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#isEvidenceFor -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#isEvidenceFor">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#requiresAction -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#requiresAction">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#supportedBy -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#supportedBy">
+        <owl:inverseOf rdf:resource="http://cyberguard.example.org/ontology#supportsAsset"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#supportsAsset -->
+
+    <owl:ObjectProperty rdf:about="http://cyberguard.example.org/ontology#supportsAsset">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+        <rdfs:range rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#accountPrivilege -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#accountPrivilege">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#assetDescription -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#assetDescription">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#assetName -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#assetName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#failedLoginCount -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#failedLoginCount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#FailedLogin"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#incidentDate -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#incidentDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#incidentID -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#incidentID">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#sourceIPAddress -->
+
+    <owl:DatatypeProperty rdf:about="http://cyberguard.example.org/ontology#sourceIPAddress">
+        <rdfs:domain rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AccessViolation -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#AccessViolation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#RepeatedFailedLogin"/>
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SuspiciousLogin"/>
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#UnauthorizedAccess"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_AccessViolation"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_InvestigateIncident"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AdministratorAccount -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#AdministratorAccount">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#UserAccount"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#accountPrivilege"/>
+                        <owl:hasValue>Administrator</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+        <owl:disjointWith rdf:resource="http://cyberguard.example.org/ontology#StandardAccount"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Asset -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Asset">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AssetSensitivity -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#AssetSensitivity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AttackType -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#AttackType">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#BlockSuspiciousIP -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#BlockSuspiciousIP">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#BruteForceIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#BruteForceIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#RepeatedFailedLogin"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_BruteForce"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_BlockSuspiciousIP"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#BruteForceOnAdminAccount -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#BruteForceOnAdminAccount">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#BruteForceIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#involvesAccount"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#AdministratorAccount"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_DisableAccount"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Critical -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Critical">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SeverityLevel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#CriticalIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#CriticalIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#PrivilegeAbuseIncident"/>
+                            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#RansomwareIncident"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#HighSensitivityAsset"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#handledBy"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#IR_Team"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSeverity"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Sev_Critical"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_InvestigateIncident"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Database -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Database">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#DisableAccount -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#DisableAccount">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#FailedLogin -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#FailedLogin">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#FileEncryptionActivity -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#FileEncryptionActivity">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#High -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#High">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SeverityLevel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#HighSensitivity -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#HighSensitivity">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#AssetSensitivity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#HighSensitivityAsset -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#HighSensitivityAsset">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSensitivity"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#HighSensitivity"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#HighSeverityIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#HighSeverityIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#BruteForceIncident"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#HighSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <owl:Class>
+                                        <owl:unionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#PrivilegeAbuseIncident"/>
+                                            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#RansomwareIncident"/>
+                                        </owl:unionOf>
+                                    </owl:Class>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#MediumSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSeverity"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Sev_High"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#IncidentResponseTeam -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#IncidentResponseTeam">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#InvestigateIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#InvestigateIncident">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#IsolateDevice -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#IsolateDevice">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Low -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Low">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SeverityLevel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#LowSensitivity -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#LowSensitivity">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#AssetSensitivity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#LowSensitivityAsset -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#LowSensitivityAsset">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSensitivity"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#LowSensitivity"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#LowSeverityIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#LowSeverityIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AccessViolation"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#LowSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#MalwareAttack"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#LowSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#NetworkAttack"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom>
+                                            <owl:Class>
+                                                <owl:unionOf rdf:parseType="Collection">
+                                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#LowSensitivityAsset"/>
+                                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#MediumSensitivityAsset"/>
+                                                </owl:unionOf>
+                                            </owl:Class>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSeverity"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Sev_Low"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#MalwareAttack -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#MalwareAttack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#MalwareDetected"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_Malware"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_IsolateDevice"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#MalwareDetected -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#MalwareDetected">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Medium -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Medium">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SeverityLevel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#MediumSensitivity -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#MediumSensitivity">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#AssetSensitivity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#MediumSensitivityAsset -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#MediumSensitivityAsset">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSensitivity"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#MediumSensitivity"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#MediumSeverityIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#MediumSeverityIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#PhishingIncident"/>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#BruteForceIncident"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#MediumSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#NetworkAttack"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#affectsAsset"/>
+                                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#HighSensitivityAsset"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasSeverity"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Sev_Medium"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#NetworkAttack -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#NetworkAttack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#NetworkTrafficAnomaly"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#handledBy"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#NetSec_Team"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_Network"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_BlockSuspiciousIP"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#NetworkDevice -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#NetworkDevice">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#NetworkSecurityTeam -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#NetworkSecurityTeam">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#NetworkTrafficAnomaly -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#NetworkTrafficAnomaly">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#PhishingEmailReported -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#PhishingEmailReported">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#PhishingIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#PhishingIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#PhishingEmailReported"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_Phishing"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_InvestigateIncident"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#PrivilegeAbuseIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#PrivilegeAbuseIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#UnauthorizedAccess"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#involvesAccount"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#AdministratorAccount"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_PrivilegeAbuse"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_DisableAccount"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#requiresAction"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#Act_ReviewPermissions"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#RansomwareIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#RansomwareIncident">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#FileEncryptionActivity"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasEvidence"/>
+                        <owl:someValuesFrom rdf:resource="http://cyberguard.example.org/ontology#MalwareDetected"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#hasAttackType"/>
+                <owl:hasValue rdf:resource="http://cyberguard.example.org/ontology#AT_Ransomware"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#RepeatedFailedLogin -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#RepeatedFailedLogin">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#FailedLogin"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#failedLoginCount"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#FailedLogin"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#ResponseAction -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#ResponseAction">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#ReviewPermissions -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#ReviewPermissions">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#ResponseAction"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SecurityEvidence -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SecurityEvidence">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SecurityIncident -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SecurityIncident">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SecurityOperationsTeam -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SecurityOperationsTeam">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityTeam"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SecurityTeam -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SecurityTeam">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Server -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Server">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SeverityLevel -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SeverityLevel">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#StandardAccount -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#StandardAccount">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://cyberguard.example.org/ontology#UserAccount"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://cyberguard.example.org/ontology#accountPrivilege"/>
+                        <owl:hasValue>Standard</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SuspiciousLogin -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#SuspiciousLogin">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#UnauthorizedAccess -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#UnauthorizedAccess">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#UserAccount -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#UserAccount">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Workstation -->
+
+    <owl:Class rdf:about="http://cyberguard.example.org/ontology#Workstation">
+        <rdfs:subClassOf rdf:resource="http://cyberguard.example.org/ontology#Asset"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_AccessViolation -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_AccessViolation">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_BruteForce -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_BruteForce">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_Malware -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_Malware">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_Network -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_Network">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_Phishing -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_Phishing">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_PrivilegeAbuse -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_PrivilegeAbuse">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#AT_Ransomware -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#AT_Ransomware">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AttackType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Acct_Admin_DBA -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Acct_Admin_DBA">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#AdministratorAccount"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Acct_Admin_Sara -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Acct_Admin_Sara">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+        <accountPrivilege>Administrator</accountPrivilege>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Acct_Std_Omar -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Acct_Std_Omar">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#UserAccount"/>
+        <accountPrivilege>Standard</accountPrivilege>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Act_BlockSuspiciousIP -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Act_BlockSuspiciousIP">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#BlockSuspiciousIP"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Act_DisableAccount -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Act_DisableAccount">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#DisableAccount"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Act_InvestigateIncident -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Act_InvestigateIncident">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#InvestigateIncident"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Act_IsolateDevice -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Act_IsolateDevice">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#IsolateDevice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Act_ReviewPermissions -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Act_ReviewPermissions">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#ReviewPermissions"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Asset_AppServer -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Asset_AppServer">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Server"/>
+        <hasSensitivity rdf:resource="http://cyberguard.example.org/ontology#Sens_Medium"/>
+        <supportedBy rdf:resource="http://cyberguard.example.org/ontology#SOC_Team"/>
+        <assetDescription>Hosts the internal business web application.</assetDescription>
+        <assetName>Application Server</assetName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Asset_CoreRouter -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Asset_CoreRouter">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#NetworkDevice"/>
+        <hasSensitivity rdf:resource="http://cyberguard.example.org/ontology#Sens_Medium"/>
+        <supportedBy rdf:resource="http://cyberguard.example.org/ontology#NetSec_Team"/>
+        <assetDescription>Main campus router.</assetDescription>
+        <assetName>Core Router</assetName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Asset_CustomerDB -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Asset_CustomerDB">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Database"/>
+        <hasSensitivity rdf:resource="http://cyberguard.example.org/ontology#Sens_High"/>
+        <supportedBy rdf:resource="http://cyberguard.example.org/ontology#SOC_Team"/>
+        <assetDescription>Stores customer personal and payment records.</assetDescription>
+        <assetName>Customer Database</assetName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Asset_ReceptionPC -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Asset_ReceptionPC">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Workstation"/>
+        <hasSensitivity rdf:resource="http://cyberguard.example.org/ontology#Sens_Low"/>
+        <supportedBy rdf:resource="http://cyberguard.example.org/ontology#SOC_Team"/>
+        <assetDescription>Shared front-desk workstation.</assetDescription>
+        <assetName>Reception PC</assetName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Encrypt_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Encrypt_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#FileEncryptionActivity"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_FailedLogin_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_FailedLogin_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#FailedLogin"/>
+        <failedLoginCount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12</failedLoginCount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_FailedLogin_02 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_FailedLogin_02">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#FailedLogin"/>
+        <failedLoginCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</failedLoginCount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Malware_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Malware_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#MalwareDetected"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Malware_02 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Malware_02">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#MalwareDetected"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_NetAnomaly_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_NetAnomaly_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#NetworkTrafficAnomaly"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Phish_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Phish_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#PhishingEmailReported"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Unauth_01 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Unauth_01">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#UnauthorizedAccess"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Ev_Unauth_02 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Ev_Unauth_02">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#UnauthorizedAccess"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_001 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_001">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_CustomerDB"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Encrypt_01"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Malware_01"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T09:30:00.000</incidentDate>
+        <incidentID>INC-001</incidentID>
+        <sourceIPAddress>203.0.113.45</sourceIPAddress>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_002 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_002">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_AppServer"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_FailedLogin_01"/>
+        <involvesAccount rdf:resource="http://cyberguard.example.org/ontology#Acct_Admin_Sara"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T09:30:00.000</incidentDate>
+        <incidentID>INC-002</incidentID>
+        <sourceIPAddress>198.51.100.23</sourceIPAddress>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_003 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_003">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_AppServer"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Unauth_01"/>
+        <involvesAccount rdf:resource="http://cyberguard.example.org/ontology#Acct_Admin_DBA"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T09:30:00.000</incidentDate>
+        <incidentID>INC-003</incidentID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_004 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_004">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_ReceptionPC"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Phish_01"/>
+        <involvesAccount rdf:resource="http://cyberguard.example.org/ontology#Acct_Std_Omar"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-02T09:30:00.000</incidentDate>
+        <incidentID>INC-004</incidentID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_005 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_005">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_CoreRouter"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_NetAnomaly_01"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-03T09:30:00.000</incidentDate>
+        <incidentID>INC-005</incidentID>
+        <sourceIPAddress>192.0.2.77</sourceIPAddress>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_006 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_006">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_AppServer"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Unauth_02"/>
+        <involvesAccount rdf:resource="http://cyberguard.example.org/ontology#Acct_Std_Omar"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-03T09:30:00.000</incidentDate>
+        <incidentID>INC-006</incidentID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_007 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_007">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_ReceptionPC"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_Malware_02"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-04T09:30:00.000</incidentDate>
+        <incidentID>INC-007</incidentID>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#INC_008 -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#INC_008">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityIncident"/>
+        <affectsAsset rdf:resource="http://cyberguard.example.org/ontology#Asset_AppServer"/>
+        <hasEvidence rdf:resource="http://cyberguard.example.org/ontology#Ev_FailedLogin_02"/>
+        <involvesAccount rdf:resource="http://cyberguard.example.org/ontology#Acct_Std_Omar"/>
+        <incidentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-04T09:30:00.000</incidentDate>
+        <incidentID>INC-008</incidentID>
+        <sourceIPAddress>198.51.100.99</sourceIPAddress>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#IR_Team -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#IR_Team">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#IncidentResponseTeam"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#NetSec_Team -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#NetSec_Team">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#NetworkSecurityTeam"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#SOC_Team -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#SOC_Team">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#SecurityOperationsTeam"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sens_High -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sens_High">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#HighSensitivity"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sens_Low -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sens_Low">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#LowSensitivity"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sens_Medium -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sens_Medium">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#MediumSensitivity"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sev_Critical -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sev_Critical">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Critical"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sev_High -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sev_High">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#High"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sev_Low -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sev_Low">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Low"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://cyberguard.example.org/ontology#Sev_Medium -->
+
+    <owl:NamedIndividual rdf:about="http://cyberguard.example.org/ontology#Sev_Medium">
+        <rdf:type rdf:resource="http://cyberguard.example.org/ontology#Medium"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AssetSensitivity"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AttackType"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#ResponseAction"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityEvidence"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityIncident"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityTeam"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SeverityLevel"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#UserAccount"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#BlockSuspiciousIP"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#DisableAccount"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#InvestigateIncident"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#IsolateDevice"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#ReviewPermissions"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Critical"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#High"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Low"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Medium"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Database"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#NetworkDevice"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Server"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Workstation"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#HighSensitivity"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#LowSensitivity"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#MediumSensitivity"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#IncidentResponseTeam"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#NetworkSecurityTeam"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SecurityOperationsTeam"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_AccessViolation"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_BruteForce"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_Malware"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_Network"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_Phishing"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_PrivilegeAbuse"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#AT_Ransomware"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Acct_Admin_DBA"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Acct_Admin_Sara"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Acct_Std_Omar"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Act_BlockSuspiciousIP"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Act_DisableAccount"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Act_InvestigateIncident"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Act_IsolateDevice"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Act_ReviewPermissions"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset_AppServer"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset_CoreRouter"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset_CustomerDB"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Asset_ReceptionPC"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Encrypt_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_FailedLogin_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_FailedLogin_02"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Malware_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Malware_02"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_NetAnomaly_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Phish_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Unauth_01"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Ev_Unauth_02"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_001"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_002"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_003"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_004"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_005"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_006"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_007"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#INC_008"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#IR_Team"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#NetSec_Team"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#SOC_Team"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sens_High"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sens_Low"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sens_Medium"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sev_Critical"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sev_High"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sev_Low"/>
+            <rdf:Description rdf:about="http://cyberguard.example.org/ontology#Sev_Medium"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
